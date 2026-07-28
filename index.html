@@ -498,6 +498,28 @@ hr.n-divider {
   box-shadow: 0 8px 24px rgba(23,83,229,0.2);
 }
 
+/* ===== Paper link (research papers with external link) ===== */
+.paper-link {
+  color: var(--fg);
+  text-decoration: none;
+  border-bottom: 1.5px solid var(--fg-3);
+  transition: color 0.25s, border-color 0.25s;
+  cursor: pointer;
+}
+.paper-link::after {
+  content: ' ↗';
+  font-size: 0.8em;
+  opacity: 0.35;
+  transition: opacity 0.25s;
+}
+.paper-link:hover {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+.paper-link:hover::after {
+  opacity: 0.7;
+}
+
 /* Footer */
 .n-footer {
   margin-top: 60px; padding-top: 32px;
@@ -792,18 +814,15 @@ window.__READING_DATA__ = {"monthly":[{"y":"2023","m":"08","c":82},{"y":"2023","
 
     <h3 class="n-subheader reveal" id="proj-research">科研 & 论文</h3>
     <div class="n-callout reveal">
-      <b>An Empirical Study on Multi-Source Cross-Project Defect Prediction Models</b><br>
+      <b><a class="paper-link" href="https://ieeexplore.ieee.org/abstract/document/10043328/">An Empirical Study on Multi-Source Cross-Project Defect Prediction Models</a></b><br>
       <span style="font-size:13px;color:var(--fg-2)">CCF 会议 · EI 检索</span><br><br>
+
       <b>MSCPDPLab: A MATLAB Toolbox for Multi-Source Cross-Project Defect Prediction</b><br>
       <span style="font-size:13px;color:var(--fg-2)">SCI 软件工程 3 区 · 工具箱已开源</span>
     </div>
 
-    <hr class="n-divider">
-
     <!-- 兴趣爱好 -->
     <h2 class="n-header reveal" id="interests">兴趣</h2>
-
-    <div class="n-text reveal">兴趣使然型的思考者。从日常中提炼智慧、在阅读中映照自己、通过书写来整理思绪。</div>
 
     <h3 class="n-subsub reveal" id="hobby-reading">📚 阅读</h3>
     <div class="n-text reveal">微信读书 <b id="statBooks">127</b> 本藏书 · <b id="statHighlights">5555</b> 条笔记 · <b id="statReviews">361</b> 条想法。阅读是自我映照的方式——在别人的文字里，看见自己。</div>
