@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: mysite
+    runtime: python
+    repo: https://github.com/bulaoheben/mysite
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python server.py
+    envVars:
+      - key: WEREAD_API_KEY
+        sync: false
+      - key: WEREAD_DATA_DIR
+        value: /opt/render/project/src/data
