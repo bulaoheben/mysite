@@ -508,6 +508,74 @@ hr.n-divider {
 .n-footer a { color: var(--fg-3); text-decoration: none; }
 .n-footer a:hover { color: var(--accent); }
 
+/* ===== Reading Chart ===== */
+.chart-wrap {
+  position: relative;
+  margin: 16px 0;
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px 16px 12px;
+}
+.chart-header {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 8px; flex-wrap: wrap; gap: 8px;
+}
+.chart-title { font-size: 15px; font-weight: 600; }
+.chart-years { display: flex; gap: 6px; }
+.chart-year-btn {
+  padding: 4px 14px; border: 1px solid var(--border); border-radius: 4px;
+  background: #fff; font-size: 13px; font-family: var(--mono); cursor: pointer;
+  transition: all 0.2s; color: var(--fg-2);
+}
+.chart-year-btn:hover { border-color: var(--accent); color: var(--accent); }
+.chart-year-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.chart-canvas { width: 100%; height: 220px; display: block; }
+
+/* ===== Top 10 Book Grid ===== */
+.book-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 10px; margin: 12px 0;
+}
+.book-card {
+  display: flex; gap: 12px; padding: 12px 14px;
+  border: 1px solid var(--border); border-radius: 8px;
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: default;
+}
+.book-card:hover {
+  border-color: var(--accent);
+  box-shadow: 0 6px 20px rgba(23,83,229,0.08);
+  transform: translateY(-2px);
+}
+.book-card-cover {
+  width: 48px; height: 68px; flex-shrink: 0;
+  border-radius: 3px; object-fit: cover;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  background: var(--bg-alt);
+}
+.book-card-info { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: center; }
+.book-card-title { font-size: 14px; font-weight: 600; line-height: 1.3; margin-bottom: 3px;
+  overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.book-card-author { font-size: 12px; color: var(--fg-3); margin-bottom: 4px; }
+.book-card-meta { display: flex; gap: 10px; font-family: var(--mono); font-size: 11px; color: var(--fg-2); }
+.book-card-meta span { display: inline-flex; align-items: center; gap: 3px; }
+.book-card-rank {
+  font-family: var(--mono); font-size: 20px; font-weight: 600;
+  color: var(--accent); opacity: 0.3; flex-shrink: 0;
+  align-self: center;
+}
+@media (max-width: 600px) {
+  .book-grid { grid-template-columns: 1fr; }
+  .chart-canvas { height: 180px; }
+}
+
 /* ===== QR Modal ===== */
 .qr-overlay {
   display: none; position: fixed; inset: 0;
@@ -548,7 +616,11 @@ hr.n-divider {
 <body>
 
 <!-- SVG grain filter -->
-<svg style="position:absolute;width:0;height:0;pointer-events:none">
+<!-- Embedded reading data from local database -->
+<script>
+window.__READING_DATA__ = {"monthly":[{"y":"2023","m":"08","c":82},{"y":"2023","m":"09","c":6},{"y":"2023","m":"11","c":9},{"y":"2024","m":"01","c":191},{"y":"2024","m":"03","c":9},{"y":"2024","m":"04","c":18},{"y":"2024","m":"07","c":6},{"y":"2024","m":"08","c":57},{"y":"2024","m":"09","c":150},{"y":"2024","m":"10","c":258},{"y":"2024","m":"11","c":22},{"y":"2024","m":"12","c":10},{"y":"2025","m":"01","c":6},{"y":"2025","m":"02","c":61},{"y":"2025","m":"03","c":104},{"y":"2025","m":"05","c":48},{"y":"2025","m":"06","c":118},{"y":"2025","m":"07","c":71},{"y":"2025","m":"08","c":1},{"y":"2025","m":"09","c":15},{"y":"2025","m":"10","c":25},{"y":"2025","m":"11","c":44},{"y":"2025","m":"12","c":339},{"y":"2026","m":"01","c":933},{"y":"2026","m":"02","c":184},{"y":"2026","m":"03","c":7},{"y":"2026","m":"04","c":112},{"y":"2026","m":"05","c":5},{"y":"2026","m":"06","c":64},{"y":"2026","m":"07","c":27}],"top10":[{"id":"909893","title":"深度工作：如何有效使用每一点脑力","author":"卡尔·纽波特","cat":"个人成长-人在职场","cover":"https://cdn.weread.qq.com/weread/cover/16/yuewen_909893/t6_yuewen_9098931775031546.jpg","finished":true,"hl":378,"rv":8,"score":412},{"id":"22806916","title":"算法图解","author":"巴尔加瓦","cat":"计算机-编程设计","cover":"https://cdn.weread.qq.com/weread/cover/52/YueWen_22806916/t6_YueWen_22806916.jpg","finished":true,"hl":280,"rv":12,"score":326},{"id":"36968035","title":"成为波伏瓦","author":"凯特·柯克帕特里克","cat":"人物传记-女性人物","cover":"https://cdn.weread.qq.com/weread/cover/66/YueWen_36968035/t6_YueWen_36968035.jpg","finished":true,"hl":232,"rv":8,"score":266},{"id":"30212113","title":"那不勒斯四部曲","author":"埃莱娜·费兰特","cat":"精品小说-社会小说","cover":"https://cdn.weread.qq.com/weread/cover/77/YueWen_30212113/t6_YueWen_30212113.jpg","finished":true,"hl":243,"rv":3,"score":262},{"id":"3300044336","title":"什么样的爱值得勇敢一次","author":"沈奕斐","cat":"心理-亲密关系","cover":"https://cdn.weread.qq.com/weread/cover/51/cpPlatform_o8fb5uGDNEFKDDVRHGgarS/t6_cpPlatform_o8fb5uGDNEFKDDVRHGgarS1672823657.jpg","finished":true,"hl":223,"rv":6,"score":251},{"id":"35279779","title":"暗恋·橘生淮南","author":"八月长安","cat":"精品小说-青春文学","cover":"https://cdn.weread.qq.com/weread/cover/11/yuewen_35279779/t6_yuewen_352797791687250445.jpg","finished":true,"hl":231,"rv":2,"score":247},{"id":"25504039","title":"三体前传：球状闪电","author":"刘慈欣","cat":"精品小说-科幻小说","cover":"https://cdn.weread.qq.com/weread/cover/88/YueWen_25504039/t6_YueWen_25504039.jpg","finished":true,"hl":215,"rv":5,"score":240},{"id":"27737159","title":"两个人的晚餐","author":"叶眉","cat":"精品小说-情感小说","cover":"https://wfqqreader-1252317822.image.myqcloud.com/cover/159/27737159/t6_27737159.jpg","finished":true,"hl":226,"rv":0,"score":236},{"id":"838717","title":"优秀的绵羊","author":"威廉·德雷谢维奇","cat":"社会文化-社科","cover":"https://cdn.weread.qq.com/weread/cover/60/YueWen_838717/t6_YueWen_838717.jpg","finished":true,"hl":185,"rv":9,"score":222},{"id":"36744524","title":"救猫咪：电影编剧指南","author":"[美]布莱克·斯奈德","cat":"艺术-影视","cover":"https://cdn.weread.qq.com/weread/cover/59/YueWen_36744524/t6_YueWen_36744524.jpg","finished":true,"hl":163,"rv":11,"score":206}],"stats":{"books":127,"highlights":5555,"reviews":361}};
+</script>
+<svg style="position:absolute;width:0;height:0;pointer-events:none">">
   <filter id="grain">
     <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch"/>
     <feColorMatrix type="saturate" values="0"/>
@@ -734,11 +806,28 @@ hr.n-divider {
     <div class="n-text reveal">兴趣使然型的思考者。从日常中提炼智慧、在阅读中映照自己、通过书写来整理思绪。</div>
 
     <h3 class="n-subsub reveal" id="hobby-reading">📚 阅读</h3>
-    <div class="n-text reveal">微信读书 <b>305 本</b>藏书 · <b>11842 条</b>笔记。技术实战为主，科幻稳定爱好（刘慈欣），社会学穿插（费孝通）。近三月 17 本 · 11h20m · 165 条笔记。</div>
-    <div class="n-callout reveal" style="margin-top:12px">"这真的是 1946 年的书吗，真的让人感动，明白事理的人跨越近百年也能预知世事。"<br><span style="font-size:12px;color:var(--fg-3)">—— 《生育制度》费孝通</span></div>
-    <div class="n-callout reveal">"恐惧，到底应该如何运用？不想做恐惧的奴隶，除了像 agent 一样反馈循环以外，我的生命还在哪里？"<br><span style="font-size:12px;color:var(--fg-3)">—— 《赡养上帝》刘慈欣</span></div>
+    <div class="n-text reveal">微信读书 <b id="statBooks">127</b> 本藏书 · <b id="statHighlights">5555</b> 条笔记 · <b id="statReviews">361</b> 条想法。阅读是自我映照的方式——在别人的文字里，看见自己。</div>
 
-    <a class="shelf-link reveal" href="/books">查看我的书架和阅读记录 →</a>
+    <!-- Reading activity histogram -->
+    <div class="chart-wrap reveal">
+      <div class="chart-header">
+        <span class="chart-title">📊 近三年阅读活跃度（笔记 + 想法）</span>
+        <div class="chart-years" id="chartYears">
+          <button class="chart-year-btn active" data-year="all">全部</button>
+          <button class="chart-year-btn" data-year="2024">2024</button>
+          <button class="chart-year-btn" data-year="2025">2025</button>
+          <button class="chart-year-btn" data-year="2026">2026</button>
+        </div>
+      </div>
+      <canvas class="chart-canvas" id="readingChart"></canvas>
+    </div>
+
+    <!-- Top 10 favorite books -->
+    <h3 class="n-subsub reveal" id="hobby-top10" style="margin-top:28px">🏆 最爱的十本书</h3>
+    <div class="n-text reveal">按笔记数量、想法深度与阅读完成度综合排序——这些书塑造了我的思考方式。</div>
+    <div class="book-grid reveal" id="bookGrid"></div>
+
+    <a class="shelf-link reveal" href="/books">查看全部书架和阅读记录 →</a>
 
     <h3 class="n-subsub reveal" id="hobby-film">🎬 电影 & 视觉审美</h3>
     <div class="n-text reveal">关注画面、着装和时尚感。不太能欣赏暴力美学，但会被考究的视觉设计打动。偏爱赛博朋克（《攻壳机动队》）。</div>
@@ -908,6 +997,198 @@ hr.n-divider {
       canvas.height = document.documentElement.scrollHeight;
     }, 150);
   });
+
+  /* ===== Reading Data: stats + chart + top10 ===== */
+  (function() {
+    var D = window.__READING_DATA__;
+    if (!D) return;
+
+    // Populate stats
+    document.getElementById('statBooks').textContent = D.stats.books;
+    document.getElementById('statHighlights').textContent = D.stats.highlights;
+    document.getElementById('statReviews').textContent = D.stats.reviews;
+
+    // Render top 10 books
+    var grid = document.getElementById('bookGrid');
+    D.top10.forEach(function(b, i) {
+      var card = document.createElement('div');
+      card.className = 'book-card';
+      card.innerHTML =
+        '<span class="book-card-rank">' + (i < 9 ? '0' : '') + (i + 1) + '</span>' +
+        '<img class="book-card-cover" src="' + b.cover + '" alt="' + b.title + '" loading="lazy" ' +
+        'onerror="this.style.display=\'none\'">' +
+        '<div class="book-card-info">' +
+          '<div class="book-card-title">' + b.title + '</div>' +
+          '<div class="book-card-author">' + b.author + (b.finished ? ' ✅' : '') + '</div>' +
+          '<div class="book-card-meta">' +
+            '<span>✏️ ' + b.hl + ' 笔记</span>' +
+            '<span>💬 ' + b.rv + ' 想法</span>' +
+          '</div>' +
+        '</div>';
+      grid.appendChild(card);
+    });
+
+    // Chart
+    var canvas = document.getElementById('readingChart');
+    var ctx = canvas.getContext('2d');
+    var months = ['01','02','03','04','05','06','07','08','09','10','11','12'];
+    var monthLabels = ['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'];
+    var activeYear = 'all';
+
+    function getFilteredData(year) {
+      if (year === 'all') {
+        // Last 3 years: 2024, 2025, 2026
+        return D.monthly.filter(function(d) { return d.y >= '2024'; });
+      }
+      return D.monthly.filter(function(d) { return d.y === year; });
+    }
+
+    function drawChart(year) {
+      var data = getFilteredData(year);
+      var dpr = window.devicePixelRatio || 1;
+      var rect = canvas.getBoundingClientRect();
+      var w = rect.width;
+      var h = rect.height;
+      canvas.width = w * dpr;
+      canvas.height = h * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      var pad = { top: 16, right: 20, bottom: 38, left: 48 };
+      var cw = w - pad.left - pad.right;
+      var ch = h - pad.top - pad.bottom;
+
+      ctx.clearRect(0, 0, w, h);
+
+      if (!data.length) {
+        ctx.fillStyle = '#999';
+        ctx.font = '14px "Noto Sans SC", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('暂无数据', w / 2, h / 2);
+        return;
+      }
+
+      // Max value
+      var maxVal = 0;
+      data.forEach(function(d) { if (d.c > maxVal) maxVal = d.c; });
+      maxVal = Math.ceil(maxVal / 100) * 100;
+      if (maxVal === 0) maxVal = 100;
+
+      // Determine bar width based on data count
+      var barCount = data.length;
+      var barGap = Math.max(2, cw / barCount * 0.18);
+      var barW = (cw - barGap * (barCount + 1)) / barCount;
+      if (barW < 4) barW = 4;
+
+      // Grid lines + Y axis
+      ctx.strokeStyle = 'rgba(0,0,0,0.06)';
+      ctx.lineWidth = 1;
+      var gridLines = 4;
+      for (var g = 0; g <= gridLines; g++) {
+        var y = pad.top + (ch / gridLines) * g;
+        ctx.beginPath();
+        ctx.moveTo(pad.left, y);
+        ctx.lineTo(w - pad.right, y);
+        ctx.stroke();
+        ctx.fillStyle = '#999';
+        ctx.font = '11px "IBM Plex Mono", monospace';
+        ctx.textAlign = 'right';
+        ctx.fillText(Math.round(maxVal - (maxVal / gridLines) * g), pad.left - 8, y + 4);
+      }
+
+      // Bars
+      data.forEach(function(d, i) {
+        var x = pad.left + barGap + i * (barW + barGap);
+        var barH = (d.c / maxVal) * ch;
+        var y = pad.top + ch - barH;
+
+        // Gradient based on year
+        var gradient = ctx.createLinearGradient(x, y, x, pad.top + ch);
+        if (d.y === '2024') {
+          gradient.addColorStop(0, 'rgba(23,83,229,0.8)');
+          gradient.addColorStop(1, 'rgba(23,83,229,0.2)');
+        } else if (d.y === '2025') {
+          gradient.addColorStop(0, 'rgba(139,92,246,0.8)');
+          gradient.addColorStop(1, 'rgba(139,92,246,0.2)');
+        } else {
+          gradient.addColorStop(0, 'rgba(6,182,212,0.8)');
+          gradient.addColorStop(1, 'rgba(6,182,212,0.2)');
+        }
+
+        ctx.fillStyle = gradient;
+        ctx.beginPath();
+        ctx.roundRect(x, y, barW, barH, [3, 3, 0, 0]);
+        ctx.fill();
+
+        // Tooltip on hover handled via mousemove below — store bar coords
+        d._x = x; d._y = y; d._w = barW; d._h = barH;
+      });
+
+      // X axis labels — show every other month when many bars
+      ctx.fillStyle = '#888';
+      ctx.font = '10px "IBM Plex Mono", monospace';
+      ctx.textAlign = 'center';
+      var labelStep = barCount > 24 ? 3 : (barCount > 12 ? 2 : 1);
+      data.forEach(function(d, i) {
+        if (i % labelStep === 0) {
+          ctx.fillText(d.m + '月', pad.left + barGap + i * (barW + barGap) + barW/2, pad.top + ch + 18);
+        }
+      });
+
+      // Store for mouse interaction
+      canvas._chartData = data;
+      canvas._chartPad = pad;
+      canvas._chartMax = maxVal;
+      canvas._chartCh = ch;
+    }
+
+    // Tooltip
+    var tooltip = document.createElement('div');
+    tooltip.style.cssText = 'position:fixed;background:#1a1a1a;color:#fff;padding:6px 12px;border-radius:4px;font-size:12px;font-family:"IBM Plex Mono",monospace;pointer-events:none;z-index:999;opacity:0;transition:opacity 0.15s;';
+    document.body.appendChild(tooltip);
+
+    canvas.addEventListener('mousemove', function(e) {
+      var data = canvas._chartData;
+      if (!data || !data.length) return;
+      var rect = canvas.getBoundingClientRect();
+      var mx = e.clientX - rect.left;
+      var my = e.clientY - rect.top;
+      var found = null;
+      for (var i = 0; i < data.length; i++) {
+        var d = data[i];
+        if (mx >= d._x && mx <= d._x + d._w && my >= d._y && my <= d._y + canvas._chartCh) {
+          found = d; break;
+        }
+      }
+      if (found) {
+        tooltip.textContent = found.y + '年' + found.m + '月 · ' + found.c + ' 条';
+        tooltip.style.left = (e.clientX + 14) + 'px';
+        tooltip.style.top = (e.clientY - 32) + 'px';
+        tooltip.style.opacity = '1';
+      } else {
+        tooltip.style.opacity = '0';
+      }
+    });
+    canvas.addEventListener('mouseleave', function() { tooltip.style.opacity = '0'; });
+
+    // Year buttons
+    var btns = document.querySelectorAll('#chartYears .chart-year-btn');
+    btns.forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        btns.forEach(function(b) { b.classList.remove('active'); });
+        btn.classList.add('active');
+        activeYear = btn.getAttribute('data-year');
+        drawChart(activeYear);
+      });
+    });
+
+    // Initial draw + resize
+    drawChart('all');
+    var resizeTimer;
+    window.addEventListener('resize', function() {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(function() { drawChart(activeYear); }, 200);
+    });
+  })();
 
   /* ===== Scroll Reveal ===== */
   var revealEls = document.querySelectorAll('.reveal');
