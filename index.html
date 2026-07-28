@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>柳萱莹 — README</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --mono: 'IBM Plex Mono', 'SF Mono', 'Fira Code', monospace;
+  --sans: 'Noto Sans SC', ui-sans-serif, system-ui, sans-serif;
+  --bg: #fafaf9;
+  --bg-alt: #f2f1ef;
+  --fg: #1a1a1a;
+  --fg-2: #6b6b6b;
+  --fg-3: #999;
+  --border: #e4e4e2;
+  --accent: #1753e5;
+  --accent-dim: #e8edfa;
+  --glow: 0 0 0 1px rgba(23,83,229,0.12);
+  --glass-bg: rgba(250, 250, 249, 0.55);
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+/* ===== Particle Canvas ===== */
+#bgCanvas {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+body {
+  font-family: var(--sans);
+  background: var(--bg); color: var(--fg);
+  line-height:1.75; -webkit-font-smoothing:antialiased;
+  background-image: radial-gradient(circle, var(--border) 0.5px, transparent 0.5px);
+  background-size: 24px 24px;
+  position: relative;
+}
+
+/* ===== Top bar ===== */
+.top-bar {
+  position: relative; z-index: 2;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 5px 24px;
+  font-family: var(--mono);
+  font-size: 11px; font-weight: 500;
+  color: var(--fg-3);
+  background: rgba(250,250,249,0.8);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+  letter-spacing: 0.5px;
+}
+.top-bar span { display: inline-flex; align-items: center; gap: 6px; }
+.top-bar .dot { width: 6px; height: 6px; border-radius: 50%; display: inline-block; }
+.dot.green { background: #22c55e; }
+
+/* ===== Hero avatar ===== */
+.hero-identity {
+  display: flex; align-items: center; gap: 22px;
+}
+.hero-avatar {
+  width: 88px; height: 88px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 3px solid #fff;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+}
+
+/* ===== Cover — cinematic ===== */
+.cover-wrap {
+  position: relative; z-index: 1;
+  width: 100%; height: 45vh; min-height: 300px;
+  overflow: hidden;
+}
+.cover-wrap img {
+  width: 100%; height: 100%; object-fit: cover;
+  transform: scale(1.25);
+  filter: brightness(0.45) blur(4px);
+  animation: coverReveal 1.4s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+  will-change: transform, filter;
+}
+@keyframes coverReveal {
+  0% {
+    transform: scale(1.25);
+    filter: brightness(0.45) blur(4px);
+  }
+  100% {
+    transform: scale(1.05);
+    filter: brightness(1) blur(0);
+  }
+}
+.cover-vignette {
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse at center, transparent 45%, rgba(0,0,0,0.3) 100%);
+  pointer-events: none;
+  animation: vignetteFade 1.8s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+}
+@keyframes vignetteFade {
+  0% { opacity: 0.6; }
+  100% { opacity: 0.35; }
+}
+.cover-grain {
+  position: absolute; inset: 0;
+  pointer-events: none; opacity: 0.12;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+  background-size: 256px 256px;
+}
+/* ===== Cover nav ===== */
+.cover-nav {
+  position: absolute; top: 0; left: 0; right: 0; z-index: 3;
+  display: flex; justify-content: left; gap: 44px;
+  padding: 20px 24px;
+}
+.cover-nav a {
+  color: #fff;
+  text-decoration: none;
+  font-family: var(--sans);
+  font-size: 15px; font-weight: 500;
+  letter-spacing: 1.5px;
+  text-shadow: 0 1px 4px rgba(0,0,0,0.3);
+  position: relative;
+  padding-bottom: 5px;
+  transition: transform 0.25s;
+}
+.cover-nav a::after {
+  content: '';
+  position: absolute; bottom: 0; left: 0;
+  width: 100%; height: 2px;
+  background: rgba(255,255,255,0.75);
+  border-radius: 1px;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.cover-nav a:hover {
+  transform: translateY(-1px);
+}
+.cover-nav a:hover::after {
+  transform: scaleX(1);
+}
+
+.cover-fade {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  height: 80%;
+  background: linear-gradient(to bottom,
+    transparent 0%,
+    rgba(250,250,249,0) 20%,
+    rgba(250,250,249,0.4) 50%,
+    rgba(250,250,249,0.85) 75%,
+    var(--bg) 100%);
+  pointer-events: none;
+}
+
+/* ===== Wide layout ===== */
+.page-shell {
+  display: flex; flex-direction: row;
+  width: min(96vw, 1400px);
+  margin: -60px auto 0;
+  position: relative; z-index: 1;
+  padding: 0 0 80px;
+}
+.page-toc {
+  width: 260px; flex-shrink: 0;
+  position: sticky; top: 60px;
+  align-self: flex-start;
+  padding: 0;
+}
+.toc-inner {
+  display: flex; flex-direction: column;
+  max-height: calc(100vh - 120px); overflow-y: auto;
+  background: rgba(250, 250, 249, 0.35);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-radius: 0 12px 12px 0;
+  padding: 28px 24px 24px 0;
+}
+.toc-nav { flex-shrink: 0; }
+.toc-widget {
+  flex-shrink: 0;
+  margin-top: auto;
+  border-top: 1px solid var(--border);
+  padding-top: 20px;
+}
+.widget-title {
+  font-family: var(--mono);
+  font-size: 12px; font-weight: 500;
+  color: var(--fg-3);
+  margin-bottom: 12px;
+  letter-spacing: 1px;
+}
+.widget-pet {
+  text-align: center;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.widget-pet img {
+  width: 72px; height: 72px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--border);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.widget-pet img:hover {
+  border-color: var(--accent);
+  box-shadow: 0 4px 16px rgba(23,83,229,0.12);
+}
+.widget-pet img.poke {
+  animation: pokeBounce 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+@keyframes pokeBounce {
+  0%   { transform: scale(1) rotate(0deg); }
+  25%  { transform: scale(1.2) rotate(-6deg); }
+  50%  { transform: scale(0.9) rotate(4deg); }
+  75%  { transform: scale(1.05) rotate(-2deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+.widget-pet .poke-hint {
+  font-size: 10px; color: var(--fg-3);
+  margin-top: 5px; font-family: var(--mono);
+  opacity: 0.6;
+}
+.widget-pet .poke-count {
+  font-family: var(--mono);
+  font-size: 12px; font-weight: 500;
+  color: var(--accent);
+  margin-top: 4px;
+}
+.toc-label {
+  font-family: var(--mono); font-size: 16px; font-weight: 500;
+  letter-spacing: 2px; color: var(--fg-2); text-transform: uppercase;
+  margin-bottom: 28px;
+}
+.toc-inner a {
+  display: block; padding: 8px 0;
+  color: var(--fg-2); text-decoration: none;
+  font-size: 18px; font-family: var(--sans);
+  transition: color 0.2s, border-color 0.2s;
+  border-right: 2px solid transparent;
+}
+.toc-inner a:hover { color: var(--fg); }
+.toc-inner a.active { color: var(--accent); border-right-color: var(--accent); font-weight: 600; }
+.toc-inner a.toc-indent { padding-left: 20px; font-size: 16px; }
+
+.page-main {
+  flex: 1; min-width: 0;
+  padding: 0 0 0 72px;
+}
+
+@media (max-width: 960px) {
+  .page-toc { display: none; }
+  .page-main { padding: 0; }
+  .page-shell { width: 92vw; }
+}
+@media (max-width: 600px) {
+  .page-shell { width: 94vw; }
+  .cover-wrap { height: 28vh; min-height: 180px; }
+}
+
+/* ===== Hero ===== */
+.hero-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 32px;
+}
+.hero-left {
+  flex-shrink: 0;
+}
+.hero-icon { font-size: 72px; margin-bottom: 4px; }
+.hero-name {
+  font-size: 52px; font-weight: 700; letter-spacing: -1.5px;
+  margin-bottom: 10px;
+  position: relative;
+  display: inline-block;
+}
+.hero-name::after {
+  content: '';
+  position: absolute;
+  bottom: 6px; left: 0;
+  width: 55%;
+  height: 4px;
+  background: linear-gradient(to right, var(--accent), rgba(23,83,229,0.08));
+  border-radius: 2px;
+}
+.hero-tags {
+  display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 12px;
+}
+.hero-tag {
+  font-family: var(--mono); font-size: 13px; font-weight: 500;
+  padding: 4px 14px; border: 1px solid var(--border);
+  border-radius: 4px; color: var(--fg-2);
+  background: var(--bg-alt);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.hero-tag:hover {
+  border-color: var(--accent);
+  box-shadow: 0 2px 8px rgba(23,83,229,0.06);
+}
+.hero-desc { font-size: 17px; color: var(--fg-2); max-width: 560px; }
+
+/* ===== Scroll Reveal ===== */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ===== Section headers ===== */
+.n-header {
+  font-size: 24px; font-weight: 600; letter-spacing: -0.3px;
+  margin-top: 56px; margin-bottom: 16px;
+  display: flex; align-items: center; gap: 12px;
+}
+.n-header::after {
+  content: ''; flex: 1; height: 1px;
+  background: linear-gradient(to right, var(--border), transparent);
+}
+.n-subheader {
+  font-size: 19px; font-weight: 600; letter-spacing: -0.2px;
+  margin-top: 40px; margin-bottom: 12px;
+  color: var(--fg);
+}
+.n-subsub {
+  font-size: 17px; font-weight: 600;
+  margin-top: 32px; margin-bottom: 8px;
+}
+
+/* ===== Text ===== */
+.n-text {
+  font-size: 17px; line-height: 1.85; color: var(--fg);
+  padding: 3px 0;
+}
+.n-text b { font-weight: 600; }
+.n-text a { color: var(--accent); text-decoration: none; }
+.n-text a:hover { text-decoration: underline; }
+
+hr.n-divider {
+  border: none;
+  height: 1px;
+  background: linear-gradient(to right,
+    transparent 0%,
+    var(--border) 12%,
+    var(--border) 88%,
+    transparent 100%);
+  margin: 40px 0;
+}
+
+/* ===== Contact list ===== */
+.contact-list {
+  display: flex; flex-direction: column; gap: 7px;
+  margin: 16px 0;
+  max-width: 420px;
+}
+.contact-item {
+  display: flex; align-items: baseline; gap: 6px;
+  font-size: 15px;
+}
+.contact-channel {
+  font-weight: 600;
+  white-space: nowrap;
+  min-width: 85px;
+}
+.contact-link {
+  color: #0891b2;
+  text-decoration: none;
+  border-bottom: 1px dashed rgba(8,145,178,0.35);
+  transition: color 0.2s, transform 0.2s, border-color 0.2s;
+  display: inline-block;
+  word-break: break-all;
+  padding-bottom: 1px;
+}
+.contact-link:hover {
+  color: #06b6d4;
+  border-bottom-color: #06b6d4;
+  transform: translateX(2px);
+}
+.contact-link.copy-link {
+  cursor: pointer;
+}
+.contact-link.copy-link::after {
+  content: ' 📋';
+  font-size: 11px;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.contact-link.copy-link:hover::after {
+  opacity: 0.5;
+}
+.contact-link:not(.copy-link)::after {
+  content: ' ↗';
+  font-size: 12px;
+  opacity: 0.35;
+  transition: opacity 0.2s;
+}
+.contact-link:not(.copy-link):hover::after {
+  opacity: 0.7;
+}
+
+/* Copy toast */
+.copy-toast {
+  position: fixed;
+  top: 24px; left: 50%; transform: translateX(-50%);
+  background: #1a1a1a; color: #fff;
+  padding: 8px 20px; border-radius: 6px;
+  font-size: 14px; font-family: var(--mono);
+  z-index: 9999; pointer-events: none;
+  opacity: 0; transition: opacity 0.3s;
+}
+.copy-toast.show { opacity: 1; }
+
+/* ===== Columns ===== */
+.n-cols { display: flex; gap: 40px; margin: 12px 0; }
+.n-col { flex: 1; min-width: 0; }
+@media (max-width: 600px) { .n-cols { flex-direction: column; gap: 20px; } }
+
+/* ===== Cards (glass) ===== */
+.n-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 12px; margin: 12px 0;
+}
+.n-card {
+  display: flex; flex-direction: column;
+  border: 1px solid var(--border); border-radius: 8px;
+  overflow: hidden;
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: pointer; text-decoration: none; color: inherit;
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+}
+.n-card:hover {
+  border-color: var(--accent);
+  box-shadow: 0 12px 40px rgba(23,83,229,0.08), 0 0 0 1px rgba(23,83,229,0.12);
+  transform: translateY(-3px);
+}
+.n-card-bar {
+  height: 3px; background: var(--bg-alt);
+  transition: background 0.3s, height 0.3s;
+}
+.n-card:hover .n-card-bar { background: var(--accent); height: 4px; }
+.n-card-body { padding: 20px 22px 22px; }
+.n-card-icon { font-size: 32px; margin-bottom: 10px; }
+.n-card-title { font-size: 16px; font-weight: 600; margin-bottom: 6px; }
+.n-card-desc { font-size: 14px; color: var(--fg-2); line-height: 1.7; }
+
+/* Tags */
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.tag {
+  font-family: var(--mono); font-size: 12px; font-weight: 500;
+  padding: 3px 10px; border-radius: 3px;
+  background: var(--accent-dim); color: var(--accent);
+  transition: transform 0.15s;
+}
+.n-card:hover .tag { transform: translateY(-1px); }
+
+/* Callout */
+.n-callout {
+  padding: 20px 24px; margin: 16px 0;
+  border-left: 3px solid var(--accent);
+  background: var(--bg-alt); border-radius: 0 8px 8px 0;
+  font-size: 16px; line-height: 1.75;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+  transition: box-shadow 0.3s, transform 0.3s;
+}
+.n-callout:hover {
+  box-shadow: 0 4px 16px rgba(23,83,229,0.04);
+  transform: translateX(2px);
+}
+
+/* Shelf link */
+.shelf-link {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 12px 24px; border: 1px solid var(--accent);
+  border-radius: 6px; color: var(--accent); text-decoration: none;
+  font-family: var(--mono); font-size: 15px; font-weight: 500;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  margin: 16px 0;
+  box-shadow: 0 2px 8px rgba(23,83,229,0.06);
+}
+.shelf-link:hover {
+  background: var(--accent); color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(23,83,229,0.2);
+}
+
+/* Footer */
+.n-footer {
+  margin-top: 60px; padding-top: 32px;
+  border-top: 1px solid var(--border);
+  font-size: 14px; color: var(--fg-3);
+  font-family: var(--mono);
+}
+.n-footer a { color: var(--fg-3); text-decoration: none; }
+.n-footer a:hover { color: var(--accent); }
+
+/* ===== QR Modal ===== */
+.qr-overlay {
+  display: none; position: fixed; inset: 0;
+  background: rgba(0,0,0,0.5); z-index: 9999;
+  align-items: center; justify-content: center;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+.qr-overlay.show { display: flex; }
+.qr-box {
+  background: #fff; border-radius: 12px;
+  padding: 32px; text-align: center;
+  max-width: 340px; width: 90vw;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+}
+.qr-box img { width: 100%; border-radius: 8px; }
+.qr-box p { margin-top: 16px; font-size: 15px; color: #6b6b6b; }
+.qr-close {
+  margin-top: 16px; padding: 8px 24px;
+  border: 1px solid #e4e4e2; border-radius: 6px;
+  background: #fff; font-size: 14px; cursor: pointer;
+  font-family: var(--sans);
+  transition: background 0.2s, transform 0.2s;
+}
+.qr-close:hover { background: #f2f1ef; transform: translateY(-1px); }
+
+@media (max-width: 600px) {
+  .hero-row { flex-direction: column; gap: 16px; }
+  .hero-name { font-size: 34px; }
+  .hero-avatar { width: 64px; height: 64px; }
+  .hero-identity { gap: 14px; }
+  .n-header { font-size: 20px; }
+  .n-cards { grid-template-columns: 1fr; }
+  .cover-wrap { height: 32vh; min-height: 200px; }
+}
+</style>
+</head>
+<body>
+
+<!-- SVG grain filter -->
+<svg style="position:absolute;width:0;height:0;pointer-events:none">
+  <filter id="grain">
+    <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch"/>
+    <feColorMatrix type="saturate" values="0"/>
+    <feBlend in="SourceGraphic" mode="multiply"/>
+  </filter>
+</svg>
+
+<!-- Particle canvas background -->
+<canvas id="bgCanvas"></canvas>
+
+<!-- Copy toast -->
+<div class="copy-toast" id="copyToast">已复制到剪贴板</div>
+
+<!-- Top bar -->
+<div class="top-bar">
+  <span>最后更新 2026-07-28</span>
+  <span><span class="dot green"></span> 访客 <span id="visitorCount">-</span></span>
+</div>
+
+<!-- Cover — cinematic -->
+<div class="cover-wrap">
+  <img src="assets/5ba4269fd8a3788b14c14575d0e26467.jpg" alt="cover">
+  <div class="cover-vignette"></div>
+  <div class="cover-grain"></div>
+  <nav class="cover-nav">
+    <a href="/books">我的书架</a>
+    <a href="#">我的博客</a>
+  </nav>
+  <div class="cover-fade"></div>
+</div>
+
+<div class="page-shell">
+
+  <!-- TOC -->
+  <aside class="page-toc">
+    <div class="toc-inner">
+      <nav class="toc-nav" id="tocNav">
+        <div class="toc-label">Index</div>
+      </nav>
+      <div class="toc-widget">
+        <div class="widget-title">🫧 摸鱼角</div>
+        <div class="widget-pet" id="petWidget">
+          <img id="petImg" src="" alt="戳一戳">
+          <div class="poke-count">被戳了 <span id="pokeCount">0</span> 次</div>
+          <div class="poke-hint">👆戳戳 · 双击换图</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <main class="page-main">
+
+    <div class="hero-row">
+      <div class="hero-left">
+        <div class="hero-identity">
+          <img class="hero-avatar" src="assets/wechat_profilephoto.jpg" alt="柳萱莹">
+          <div>
+            <h1 class="hero-name">柳萱莹 ChelseaLiu</h1>
+            <div class="hero-tags">
+              <span class="hero-tag">INTJ</span>
+              <span class="hero-tag">天秤座</span>
+              <span class="hero-tag">北交大 软工</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contact -->
+      <div class="contact-list reveal">
+        <div class="contact-item">
+          <span class="contact-channel">📧 邮箱</span>
+          <span class="contact-link copy-link" onclick="copyEmail(this)">yongyuanbudiu2022@163.com</span>
+        </div>
+        <div class="contact-item">
+          <span class="contact-channel">💬 微信</span>
+          <a class="contact-link" href="#" onclick="document.getElementById('qrModal').classList.add('show');return false">扫码添加</a>
+        </div>
+        <div class="contact-item">
+          <span class="contact-channel">💻 GitHub</span>
+          <a class="contact-link" href="https://github.com/bulaoheben">github.com/bulaoheben</a>
+        </div>
+        <div class="contact-item">
+          <span class="contact-channel">📕 小红书</span>
+          <a class="contact-link" href="https://xhslink.cn/m/8e3r0Ct7Ssj">xhslink.cn/m/8e3r0Ct7Ssj</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 生涯 -->
+    <h2 class="n-header reveal" id="career">生涯</h2>
+
+    <div class="n-text reveal">北京交通大学软件学院本科（<b>2020-2024</b>），GPA <b>3.75 / 4.0</b>。本校软件工程专硕（<b>2024-2027</b>），排名<b>第五</b>。跨项目软件缺陷预测方向。</div>
+    <div class="n-text reveal" style="margin-top:10px">2023.10 第一份实习：<b>滴滴 · 路线大脑</b> — 主导自动化路线模型效果评估平台。</div>
+    <div class="n-text reveal">2024.11 第二段实习：<b>滴滴 · 上下车点策略</b> — 推荐算法优化（召回-排序-重排）、违停分析（Spark + DBSCAN）、生成式推荐（SFT + DPO + Multi-Agent）。</div>
+    <div class="n-text reveal">2025.11 起：<b>国家电网电力产业链 RAG 平台</b> — 多模态文档解析（Qwen-VL + BGE + Milvus）、混合检索（向量 + BM25 + KG + RRF）、GraphRAG（Neo4j + LLM 自适应规划）、Tool-Use 协同。</div>
+    <div class="n-text reveal">科研：<b>CCF 会议</b>（EI 检索）+ <b>SCI 3 区</b>论文，MSCPDPLab 工具箱已开源。</div>
+
+    <div class="n-callout reveal">
+      从推荐系统到生成式推荐，从传统排序到 LLM 驱动的智能推荐。深度使用 Claude Code CLI 进行 AI 辅助开发。追求工程理想 —— 从核心理念出发、从 0 到 1 生长，再在现实中妥协和优化。
+    </div>
+
+    <hr class="n-divider">
+
+    <!-- 能力模型 & 短板 -->
+    <div class="n-cols">
+      <div class="n-col reveal">
+        <div class="n-text"><b>能力模型</b></div>
+        <div class="n-text" style="font-family:var(--mono);font-size:13px;color:var(--accent)">看方向 · 做验证 · 对齐认知 · 透明交付</div>
+        <div class="n-text" style="margin-top:8px">协作架构师 —— 消除信息差，将后台思考前台可视化，成为降低他人认知负担、提供最强确定性的队友。</div>
+        <div class="n-text" style="margin-top:8px">AI coding 不是"理科思维"，是"S"型适应力：沟通、协调、了解他者能力边界、合理分配任务。</div>
+      </div>
+      <div class="n-col reveal">
+        <div class="n-text"><b>短板 & 矛盾</b></div>
+        <div class="n-text" style="margin-top:8px">对"男孩后劲足"论调的深层不甘，在"努力 → 失望 → 怀疑"的循环中反复。</div>
+        <div class="n-text">对世俗轨道有深层抗拒 —— 偶尔幻想"遁入佛门"，理性上知道这是逃避。</div>
+        <div class="n-text">对外部变化不敏感 —— 自嘲像"书呆子"，但这也是深度沉浸的另一面。</div>
+      </div>
+    </div>
+
+    <hr class="n-divider">
+
+    <!-- Project -->
+    <h2 class="n-header reveal" id="projects">Project</h2>
+
+    <h3 class="n-subheader reveal" id="proj-ai">大模型 & RAG 应用</h3>
+    <div class="n-cards">
+      <a class="n-card reveal" href="#">
+        <div class="n-card-bar"></div>
+        <div class="n-card-body">
+          <div class="n-card-icon">⚡</div>
+          <div class="n-card-title">国家电网 · 电力产业链 RAG 平台</div>
+          <div class="n-card-desc">多模态文档解析 + 混合检索 + GraphRAG 推理 + Tool-Use 协同。Neo4j 知识图谱，LLM 自适应查询规划器 1-4 跳遍历。</div>
+          <div class="tags"><span class="tag">Qwen-VL</span><span class="tag">BGE</span><span class="tag">Milvus</span><span class="tag">Neo4j</span><span class="tag">RRF</span></div>
+        </div>
+      </a>
+      <a class="n-card reveal" href="#">
+        <div class="n-card-bar"></div>
+        <div class="n-card-body">
+          <div class="n-card-icon">🤖</div>
+          <div class="n-card-title">滴滴 · 生成式推荐模块</div>
+          <div class="n-card-desc">LLM 驱动行为流推荐。SFT 微调 + DPO 对齐 + 多智能体协同。融合时空、天气、轨迹多模态 Prompt。</div>
+          <div class="tags"><span class="tag">SFT</span><span class="tag">DPO</span><span class="tag">Multi-Agent</span></div>
+        </div>
+      </a>
+    </div>
+
+    <h3 class="n-subheader reveal" id="proj-rec">推荐系统 & 算法</h3>
+    <div class="n-cards">
+      <a class="n-card reveal" href="#">
+        <div class="n-card-bar"></div>
+        <div class="n-card-body">
+          <div class="n-card-icon">🚗</div>
+          <div class="n-card-title">滴滴 · 上下车点推荐优化</div>
+          <div class="n-card-desc">召回-排序-重排，多路 RPC 并行召回。GBDT + TensorFlow Serving。Spark + DBSCAN 违停挖掘，覆盖率 +4%、精准度 +7%。</div>
+          <div class="tags"><span class="tag">GBDT</span><span class="tag">TF Serving</span><span class="tag">Spark</span><span class="tag">DBSCAN</span></div>
+        </div>
+      </a>
+      <a class="n-card reveal" href="#">
+        <div class="n-card-bar"></div>
+        <div class="n-card-body">
+          <div class="n-card-icon">🗺️</div>
+          <div class="n-card-title">滴滴 · 自动化路线评估平台</div>
+          <div class="n-card-desc">从手工测试到自动化流水线。端到端模型评估 + 可视化展示。第一份实习的独立交付。</div>
+          <div class="tags"><span class="tag">E2E</span><span class="tag">可视化</span></div>
+        </div>
+      </a>
+    </div>
+
+    <h3 class="n-subheader reveal" id="proj-research">科研 & 论文</h3>
+    <div class="n-callout reveal">
+      <b>An Empirical Study on Multi-Source Cross-Project Defect Prediction Models</b><br>
+      <span style="font-size:13px;color:var(--fg-2)">CCF 会议 · EI 检索</span><br><br>
+      <b>MSCPDPLab: A MATLAB Toolbox for Multi-Source Cross-Project Defect Prediction</b><br>
+      <span style="font-size:13px;color:var(--fg-2)">SCI 软件工程 3 区 · 工具箱已开源</span>
+    </div>
+
+    <hr class="n-divider">
+
+    <!-- 兴趣爱好 -->
+    <h2 class="n-header reveal" id="interests">兴趣</h2>
+
+    <div class="n-text reveal">兴趣使然型的思考者。从日常中提炼智慧、在阅读中映照自己、通过书写来整理思绪。</div>
+
+    <h3 class="n-subsub reveal" id="hobby-reading">📚 阅读</h3>
+    <div class="n-text reveal">微信读书 <b>305 本</b>藏书 · <b>11842 条</b>笔记。技术实战为主，科幻稳定爱好（刘慈欣），社会学穿插（费孝通）。近三月 17 本 · 11h20m · 165 条笔记。</div>
+    <div class="n-callout reveal" style="margin-top:12px">"这真的是 1946 年的书吗，真的让人感动，明白事理的人跨越近百年也能预知世事。"<br><span style="font-size:12px;color:var(--fg-3)">—— 《生育制度》费孝通</span></div>
+    <div class="n-callout reveal">"恐惧，到底应该如何运用？不想做恐惧的奴隶，除了像 agent 一样反馈循环以外，我的生命还在哪里？"<br><span style="font-size:12px;color:var(--fg-3)">—— 《赡养上帝》刘慈欣</span></div>
+
+    <a class="shelf-link reveal" href="/books">查看我的书架和阅读记录 →</a>
+
+    <h3 class="n-subsub reveal" id="hobby-film">🎬 电影 & 视觉审美</h3>
+    <div class="n-text reveal">关注画面、着装和时尚感。不太能欣赏暴力美学，但会被考究的视觉设计打动。偏爱赛博朋克（《攻壳机动队》）。</div>
+
+    <h3 class="n-subsub reveal" id="hobby-tea">🍵 茶 & 生活仪式</h3>
+    <div class="n-text reveal">提前一晚泡茶，第二天直接带走。提神两件套：草药膏 + 东方树叶。早餐精致，中餐可带走。</div>
+
+    <h3 class="n-subsub reveal" id="hobby-diary">✍️ 日记 & 自我观察</h3>
+    <div class="n-text reveal">夜晚思维最活跃。从电影观感到佛门思考、从五行格局到协作哲学 —— 日记是思绪的外部存储器。</div>
+
+    <h3 class="n-subsub reveal" id="hobby-ktv">🎤 KTV</h3>
+    <div class="n-text reveal">每周一次，雷打不动。为数不多的、不需要动脑的快乐。</div>
+
+    <h3 class="n-subsub reveal" id="hobby-guitar">🎸 吉他</h3>
+    <div class="n-text reveal">小白阶段，正在学。享受从零开始慢慢能弹出旋律的过程。</div>
+
+    <h3 class="n-subsub reveal" id="hobby-rain">🌧️ 雷雨 & 清晨</h3>
+    <div class="n-text reveal">喜欢雨后微凉的清晨。雷雨天打雷声和闪电能把涣散的思绪唤回现实。</div>
+
+    <hr class="n-divider">
+
+    <div class="n-footer reveal">
+      柳萱莹 © 2026 · 北京 · 北交大 · INTJ · 天秤座 · 乙木日主
+    </div>
+
+  </main>
+</div>
+
+<!-- QR Modal -->
+<div class="qr-overlay" id="qrModal" onclick="this.classList.remove('show')">
+  <div class="qr-box" onclick="event.stopPropagation()">
+    <img src="assets/wechat_qrcode.jpg" alt="WeChat QR">
+    <p>扫码添加微信</p>
+    <button class="qr-close" onclick="document.getElementById('qrModal').classList.remove('show')">关闭</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  /* ===== Visitor Counter ===== */
+  (function() {
+    var key = 'visitorCount_v2';
+    var count = parseInt(localStorage.getItem(key) || '0', 10) + 1;
+    localStorage.setItem(key, count);
+    document.getElementById('visitorCount').textContent = count;
+  })();
+
+  /* ===== Copy Email ===== */
+  window.copyEmail = function(el) {
+    var text = el.textContent.trim();
+    navigator.clipboard.writeText(text).then(function() {
+      var toast = document.getElementById('copyToast');
+      toast.classList.add('show');
+      setTimeout(function() { toast.classList.remove('show'); }, 1800);
+    });
+  };
+
+  /* ===== Particle Network Canvas ===== */
+  var canvas = document.getElementById('bgCanvas');
+  var ctx = canvas.getContext('2d');
+  var particles = [];
+  var mouse = { x: -1000, y: -1000 };
+  var isMobile = window.innerWidth < 600;
+
+  function resize() {
+    canvas.width = window.innerWidth;
+    canvas.height = document.documentElement.scrollHeight;
+  }
+
+  function initParticles() {
+    particles = [];
+    var count = isMobile ? 35 : Math.min(90, Math.floor(window.innerWidth / 15));
+    for (var i = 0; i < count; i++) {
+      particles.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        vx: (Math.random() - 0.5) * 0.35,
+        vy: (Math.random() - 0.5) * 0.35,
+        r: Math.random() * 2.2 + 0.8
+      });
+    }
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    var w = canvas.width;
+    var h = canvas.height;
+
+    // Draw connections first (behind particles)
+    for (var i = 0; i < particles.length; i++) {
+      for (var j = i + 1; j < particles.length; j++) {
+        var a = particles[i];
+        var b = particles[j];
+        var dx = a.x - b.x;
+        var dy = a.y - b.y;
+        var dist = Math.sqrt(dx * dx + dy * dy);
+        var maxDist = isMobile ? 120 : 160;
+        if (dist < maxDist) {
+          var alpha = (1 - dist / maxDist) * 0.07;
+          ctx.beginPath();
+          ctx.moveTo(a.x, a.y);
+          ctx.lineTo(b.x, b.y);
+          ctx.strokeStyle = 'rgba(23, 83, 229, ' + alpha + ')';
+          ctx.lineWidth = 0.6;
+          ctx.stroke();
+        }
+      }
+    }
+
+    // Draw particles
+    for (var k = 0; k < particles.length; k++) {
+      var p = particles[k];
+
+      // Move
+      p.x += p.vx;
+      p.y += p.vy;
+
+      // Wrap
+      if (p.x < -10) p.x = w + 10;
+      if (p.x > w + 10) p.x = -10;
+      if (p.y < -10) p.y = h + 10;
+      if (p.y > h + 10) p.y = -10;
+
+      // Mouse repulsion
+      var mdx = p.x - mouse.x;
+      var mdy = p.y - mouse.y;
+      var mdist = Math.sqrt(mdx * mdx + mdy * mdy);
+      if (mdist < 130) {
+        var force = (1 - mdist / 130) * 0.6;
+        p.x += (mdx / mdist) * force;
+        p.y += (mdy / mdist) * force;
+      }
+
+      // Draw
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(23, 83, 229, 0.18)';
+      ctx.fill();
+    }
+  }
+
+  function animate() {
+    draw();
+    requestAnimationFrame(animate);
+  }
+
+  resize();
+  initParticles();
+  animate();
+
+  window.addEventListener('resize', function() {
+    isMobile = window.innerWidth < 600;
+    resize();
+    initParticles();
+  });
+
+  document.addEventListener('mousemove', function(e) {
+    mouse.x = e.clientX;
+    mouse.y = e.clientY;
+  });
+
+  // Re-resize canvas on scroll (for page height changes)
+  var resizeTimer;
+  window.addEventListener('scroll', function() {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(function() {
+      canvas.height = document.documentElement.scrollHeight;
+    }, 150);
+  });
+
+  /* ===== Scroll Reveal ===== */
+  var revealEls = document.querySelectorAll('.reveal');
+  var revealObserver = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+
+  revealEls.forEach(function(el) {
+    revealObserver.observe(el);
+  });
+
+  /* ===== Cover Parallax (activated after entrance animation) ===== */
+  var coverImg = document.querySelector('.cover-wrap img');
+  var coverWrap = document.querySelector('.cover-wrap');
+  var ticking = false;
+  var parallaxReady = false;
+  setTimeout(function() { parallaxReady = true; }, 1500);
+
+  window.addEventListener('scroll', function() {
+    if (!parallaxReady) return;
+    if (!ticking) {
+      requestAnimationFrame(function() {
+        var scrollY = window.pageYOffset;
+        var wrapHeight = coverWrap.offsetHeight;
+        if (scrollY < wrapHeight) {
+          var progress = scrollY / wrapHeight;
+          var scale = 1.05 + progress * 0.18;
+          var translate = progress * 35;
+          coverImg.style.transform = 'scale(' + scale + ') translateY(' + translate + 'px)';
+        }
+        ticking = false;
+      });
+      ticking = true;
+    }
+  }, { passive: true });
+
+  /* ===== Pet Widget ===== */
+  (function() {
+    var petImg = document.getElementById('petImg');
+    var pokeCount = document.getElementById('pokeCount');
+    var petImages = [
+      'assets/cute_pic/8_1.jpg',
+      'assets/cute_pic/8_2.png',
+      'assets/cute_pic/8_3.jpeg'
+    ];
+    var currentPet = Math.floor(Math.random() * petImages.length);
+    var pokes = parseInt(localStorage.getItem('pokeCount') || '0', 10);
+
+    petImg.src = petImages[currentPet];
+    pokeCount.textContent = pokes;
+
+    petImg.addEventListener('click', function() {
+      pokes++;
+      localStorage.setItem('pokeCount', pokes.toString());
+      pokeCount.textContent = pokes.toString();
+      petImg.classList.remove('poke');
+      void petImg.offsetWidth;
+      petImg.classList.add('poke');
+    });
+
+    petImg.addEventListener('dblclick', function(e) {
+      e.preventDefault();
+      currentPet = (currentPet + 1) % petImages.length;
+      petImg.src = petImages[currentPet];
+    });
+  })();
+
+  /* ===== TOC ===== */
+  var toc = document.getElementById('tocNav');
+  var headers = document.querySelectorAll('.n-header, .n-subheader');
+  if (headers.length) {
+    headers.forEach(function(h, i) {
+      if (!h.id) h.id = 'h-' + i;
+      var a = document.createElement('a');
+      a.href = '#' + h.id;
+      a.textContent = h.textContent.trim();
+      a.setAttribute('data-target', h.id);
+      if (h.classList.contains('n-subheader')) a.classList.add('toc-indent');
+      a.addEventListener('click', function(e) {
+        e.preventDefault();
+        document.getElementById(h.id).scrollIntoView({behavior: 'smooth', block: 'start'});
+      });
+      toc.appendChild(a);
+    });
+    var links = toc.querySelectorAll('a');
+    var obs = new IntersectionObserver(function(entries) {
+      entries.forEach(function(e) {
+        if (e.isIntersecting) {
+          links.forEach(function(l) { l.classList.remove('active'); });
+          var active = toc.querySelector('[data-target="' + e.target.id + '"]');
+          if (active) active.classList.add('active');
+        }
+      });
+    }, { rootMargin: '-60px 0px -70% 0px' });
+    headers.forEach(function(h) { obs.observe(h); });
+  }
+})();
+</script>
+
+</body>
+</html>
