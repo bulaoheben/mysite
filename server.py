@@ -90,18 +90,23 @@ def health():
 def homepage():
     return FileResponse(str(ROOT / "index.html"))
 
-assets_dir = ROOT / "assets"
-if assets_dir.exists():
-    app.mount("/assets", StaticFiles(directory=str(assets_dir)), name="assets")
-
-# ──────────── SPA ────────────
-@ app.get("/{full_path:path}")
+# ──────────── SPA + assets (unified fallback) ────────────
+# Both SPA dist/ and homepage assets/ are served from the catch-all.
+# SPA dist is checked first so its /assets/index-*.js|css take priority
+# over homepage images that happen to share the /assets/ prefix.
+@app.get("/{full_path:path}")
 def spa(full_path: str):
     if full_path.startswith("api/"):
         return JSONResponse({"error":"not found"}, 404)
+    # 1) SPA built assets (JS/CSS with hashed names)
     fp = FRONTEND_DIST / full_path
     if fp.is_file():
         return FileResponse(str(fp))
+    # 2) Homepage static assets (images, etc.)
+    hp = ROOT / full_path
+    if hp.is_file():
+        return FileResponse(str(hp))
+    # 3) SPA client-side routing (e.g. /books, /books/:id)
     return FileResponse(str(FRONTEND_DIST / "index.html"))
 
 # ──────────── Entry ────────────
